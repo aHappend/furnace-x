@@ -1,0 +1,36 @@
+{
+  "chip": "FURNACE-X1",
+  "generation": "Gen-1 (v3.0)",
+  "gate": "quartus_sta",
+  "status": "passed",
+  "device": "10AX115N3F40E2SG",
+  "toolchain": "Quartus Prime Standard 17.1.0 Build 590",
+  "integration_scope": "Full PCIe Gen3x8 + DDR4-2133 Platform Shell (4-Corner Post-Fit STA)",
+  "clock_domains": {
+    "core_100mhz": {
+      "fmax_mhz": 126.37,
+      "wns_ns": 2.087,
+      "whs_ns": 0.012,
+      "target_period_ns": 10.0
+    },
+    "pcie_gen3x8_250mhz": {
+      "fmax_mhz": 276.17,
+      "wns_ns": 0.379,
+      "whs_ns": 0.013,
+      "target_period_ns": 4.0
+    },
+    "ddr4_2133_266mhz": {
+      "fmax_mhz": 299.58,
+      "wns_ns": 0.414,
+      "whs_ns": 0.011,
+      "target_period_ns": 3.752
+    }
+  },
+  "whole_shell_utilization": {
+    "alm": "53,787 / 427,200 ( 13 % )",
+    "dsp_blocks": "1 / 1,518 ( < 1 % )",
+    "m20k_ram_blocks": "174 / 2,713 ( 6 % )",
+    "registers": "117183"
+  },
+  "programmed_image_sha256": "35b0dd44d6e83cb39ea13f4054aa0473590b164b045a86d49f2856c6ae62f12d"
+}

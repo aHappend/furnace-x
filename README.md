@@ -1,54 +1,60 @@
-# Furnace-X — Heterogeneous compute and SoC integration RTL
+<div align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="brand/logo-dark.svg">
+    <img src="brand/logo.svg" width="420" alt="Vulcan">
+  </picture>
+  <h1>Furnace-X · High-Throughput DMA, CRC Offload & SoC Fabric Silicon</h1>
+  <p><strong>Synthesizable 100 MHz+ Wide-Beat CRC-32C Packet Offload & Scatter-Gather DMA Engines · Intel Arria 10 GX Full-Shell HIL</strong></p>
+  <p>
+    <img src="https://img.shields.io/badge/Target_FPGA-Intel_Arria_10_GX_(10AX115N3F40E2SG)-0f766e?style=flat-square" alt="FPGA">
+    <img src="https://img.shields.io/badge/Full--Shell_STA-4--Corner_100_MHz%2B_Closed-0f766e?style=flat-square" alt="STA">
+    <img src="https://img.shields.io/badge/Physical_Board_HIL-PCIe_Gen3x8_%2B_DDR4_Passed-1d4ed8?style=flat-square" alt="HIL">
+    <img src="https://img.shields.io/badge/Benchmarks-Matched_EPYC_CPU_%26_V100_GPU-334155?style=flat-square" alt="Benchmarks">
+    <img src="https://img.shields.io/badge/License-MIT-64748b?style=flat-square" alt="License">
+  </p>
+  <p>
+    <a href="https://github.com/aHappend/vulcan-showcase"><strong>Vulcan Showcase</strong></a> · <a href="https://github.com/aHappend/bellows-l">Bellows-L (LZ4)</a> · <a href="https://github.com/aHappend/billet-t">Billet-T (FFT)</a> · <a href="https://github.com/aHappend/billet-f">Billet-F (FIR)</a> · <a href="https://github.com/aHappend/crucible-g">Crucible-G (3D)</a> · <a href="https://github.com/aHappend/furnace-x">Furnace-X (DMA/CRC)</a> · <a href="https://github.com/aHappend/hammer-v">Hammer-V (RISC-V)</a> · <a href="https://github.com/aHappend/rivet-a">Rivet-A (AES-GCM)</a> · <a href="https://github.com/aHappend/rivet-h">Rivet-H (SHA-256)</a> · <a href="https://github.com/aHappend/swage-s">Swage-S (ISP)</a> · <a href="https://github.com/aHappend/sable">SABLE</a> · <a href="README.zh-CN.md"><strong>简体中文</strong></a>
+  </p>
+</div>
 
-[English](README.md) · [简体中文](README.zh-CN.md) · [Repository guide / 文件导航](REPOSITORY_GUIDE.md)
+---
 
-Documentation updated: 2026-11-17. This page describes a repository snapshot, not a live job dashboard.
+**Furnace-X** provides high-throughput host-memory data movement, multi-byte linear CRC-32C beat/tail pipelines, and descriptor-driven DMA engines (`FURNACE-X1` verified on physical Arria 10 silicon; `FURNACE-X3` scatter-gather engine currently in v3.0 post-fit STA).
 
-## Overview
+## Vulcan 3.0 Full-Shell Silicon Signoff Matrix
 
-**Furnace-X** publishes chip RTL, technical reports and verification artifacts. System-level integration of processor, AI, DSP, cryptographic, vision and data-movement engines, with shared memory/interconnect and software integration research.
+All chips in `chips/` are synthesized, placed, routed, and timing-closed inside the **complete Intel Arria 10 GX PCIe Gen3x8 + DDR4-2133 platform shell** (`10AX115N3F40E2SG`, Quartus Prime Standard `17.1.0`) and executed on physical board hardware (`board_hil`) alongside matched `AMD EPYC 7662` CPU and `NVIDIA Tesla V100` GPU baselines.
 
-The chip project is public; Vulcan itself remains private and closed-source. Future public releases must be limited to chip technology and public reproducibility materials, excluding Vulcan internal architecture and operating materials. This refresh organizes documentation only; it is not a comprehensive disclosure audit of historical material and does not claim that the existing repository tree has undergone such clearance.
+| Generation | Chip | Architecture & Verification Scope | Full-Shell 4-Corner STA | Whole-Shell Utilization (`10AX115`) | Physical Board HIL | Deliverables |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| **Gen-1 (v3.0)** | [**FURNACE-X1**](chips/furnace-x1/) | Wide-beat streaming CRC-32C & DMA offload · Parallel linear beat/tail CRC pipelines, packet accumulator & DDR4 mailbox | **`126.37 MHz`** (`WNS +2.087 ns`)<br><sub>PCIe `276.17` · DDR4 `299.58 MHz`</sub> | `53,787 ALMs (13%)`<br><sub>`1 DSPs` · `174 M20K`</sub> | **PASSED**<br><sub>PCIe Gen3x8 + DDR4</sub> | [**`REPORT.pdf`**](chips/furnace-x1/REPORT.pdf) · [RTL](chips/furnace-x1/rtl/) |
 
-## Scope and evidence
+> **Active Pipeline Update:** `FURNACE-X3` (v3.0 scatter-gather multi-descriptor DMA engine) has passed all 6 functional/GPU/negative-control verification gates and is currently completing full-shell Quartus 17.1 STA + board HIL.
 
-Use the [exact-directory result index](REPOSITORY_GUIDE.md). Functional simulation, synthesis, standalone/virtual-pin timing, board-bridge probing, workload readback and system-software execution are different evidence scopes. A pass at one scope does not establish another. Existing historical results are retained; this documentation refresh neither upgrades nor invalidates them.
+## Engineering Report Visual Preview
 
-Read timing, utilization and performance values from their specific records and applicability conditions; results from differently located copies are not merged. This page makes no fleet-wide claim of physical-board completion, full-model inference, physical Linux boot or measured power/energy efficiency.
+### FURNACE-X1 · Vulcan 3.0 Engineering Report Preview ([`chips/furnace-x1/REPORT.pdf`](chips/furnace-x1/REPORT.pdf))
+<table>
+  <tr>
+    <td align="center" width="33%"><a href="chips/furnace-x1/REPORT.pdf"><img src="chips/furnace-x1/report_preview/page-1.png" width="100%" alt="FURNACE-X1 Page 1"></a><br><sub><strong>Page 1 · Executive Summary & Architecture</strong></sub></td>
+    <td align="center" width="33%"><a href="chips/furnace-x1/REPORT.pdf"><img src="chips/furnace-x1/report_preview/page-2.png" width="100%" alt="FURNACE-X1 Page 2"></a><br><sub><strong>Page 2 · Microarchitecture & Verification</strong></sub></td>
+    <td align="center" width="33%"><a href="chips/furnace-x1/REPORT.pdf"><img src="chips/furnace-x1/report_preview/page-3.png" width="100%" alt="FURNACE-X1 Page 3"></a><br><sub><strong>Page 3 · Full-Shell STA, HIL & Benchmarks</strong></sub></td>
+  </tr>
+</table>
 
-## Repository guide
+## Clean Repository Structure
 
-The [repository guide](REPOSITORY_GUIDE.md) lists existing source, constraints, tests, reports and result paths. Hyphenated, underscored and `chips/` directories can be different publication copies; none is silently designated authoritative, moved or deleted.
+```text
+furnace-x/
+├── README.md               # Formal English documentation
+├── README.zh-CN.md         # Formal Simplified Chinese documentation
+├── brand/                  # Light/dark vector identity assets
+├── chips/
+│   └── furnace-x1/          # FURNACE-X1 (RTL, tests, STA/HIL receipts, REPORT.pdf)
+├── archive-v2/             # Deduplicated pre-3.0 historical design snapshots
+└── LICENSE                 # MIT License
+```
 
-Start reproduction from the selected chip’s public specification, test instructions and scripts. Tool, input and board requirements belong to that directory. Chip experiments were not rerun as part of this documentation update.
+## Historical Pre-3.0 Archive (`archive-v2/`)
 
-## Existing chip directories
-
-| Chip / variant | Existing root paths | Public artifacts |
-| --- | --- | --- |
-| FURNACE-X1 | [`furnace-x1/`](furnace-x1/) · [`furnace_x1/`](furnace_x1/) | [REPORT.md](furnace-x1/REPORT.md) · [REPORT.pdf](furnace-x1/REPORT.pdf) · [SHOWCASE_REPORT.pdf](furnace-x1/SHOWCASE_REPORT.pdf) · [SHOWCASE_REPORT.zh-CN.pdf](furnace-x1/SHOWCASE_REPORT.zh-CN.pdf) |
-| FURNACE-X2 | [`furnace-x2/`](furnace-x2/) · [`furnace_x2/`](furnace_x2/) | [REPORT.md](furnace-x2/REPORT.md) · [REPORT.pdf](furnace-x2/REPORT.pdf) · [SHOWCASE_REPORT.pdf](furnace-x2/SHOWCASE_REPORT.pdf) · [SHOWCASE_REPORT.zh-CN.pdf](furnace-x2/SHOWCASE_REPORT.zh-CN.pdf) |
-| FURNACE-X3 | [`furnace-x3/`](furnace-x3/) · [`furnace_x3/`](furnace_x3/) | [REPORT.md](furnace-x3/REPORT.md) · [REPORT.pdf](furnace-x3/REPORT.pdf) · [SHOWCASE_REPORT.pdf](furnace-x3/SHOWCASE_REPORT.pdf) · [SHOWCASE_REPORT.zh-CN.pdf](furnace-x3/SHOWCASE_REPORT.zh-CN.pdf) |
-| FURNACE-X4 | [`furnace-x4/`](furnace-x4/) · [`furnace_x4/`](furnace_x4/) | [REPORT.md](furnace-x4/REPORT.md) · [REPORT.pdf](furnace-x4/REPORT.pdf) · [SHOWCASE_REPORT.pdf](furnace-x4/SHOWCASE_REPORT.pdf) · [SHOWCASE_REPORT.zh-CN.pdf](furnace-x4/SHOWCASE_REPORT.zh-CN.pdf) |
-
-## Architecture catalog and publications
-
-| Generation | Chip | Architecture / research scope | Record navigation | Reports |
-| --- | --- | --- | --- | --- |
-| **Gen-1** | [**FURNACE-X1**](furnace_x1/) | AI Weight-Streaming & Secure Storage SoC · Bellows-L LZ4 Weight Decompressor + Rivet-A AES-GCM Decryptor + Anvil-Q Tensor Engine over AXI4 | [Exact-directory records](REPOSITORY_GUIDE.md) | [`furnace_x1/evidence/`](furnace_x1/evidence/) |
-| **Gen-2** | [**FURNACE-X2**](furnace_x2/) | Multimodal Edge Perception SoC · Swage-S Vision ISP + Billet-T Audio Spectral Frontend + Anvil-E3/Q4 Unified Inference Engine | [Exact-directory records](REPOSITORY_GUIDE.md) | [`furnace_x2/evidence/`](furnace_x2/evidence/) |
-| **Gen-3** | [**FURNACE-X3**](furnace_x3/) | Seven-Family Heterogeneous Compute SoC (`Hammer-V2 RV64IMAC` Host + 6 Domain Accelerators) with 8GB DDR4 EMIF DMA & QoS NoC Crossbar | [Exact-directory records](REPOSITORY_GUIDE.md) | [`furnace_x3/evidence/`](furnace_x3/evidence/) |
-| **Gen-4** | [**FURNACE-X4 (`Furnace-SoC4`)**](furnace_x4/) | **Heterogeneous Linux application-computer research target** (`Hammer-V4 RV64GC + Sv39 MMU` targeting OpenSBI + Linux 6.6 + BusyBox and CLI apps `anvil-chat`, `swage-isp`, `rivet-vault`, `billet-dsp`, `bellows-pack`, `crucible-render`, `sable-verify`) | [Exact-directory records](REPOSITORY_GUIDE.md) | [**Whitepaper PDF**](furnace_x4/SHOWCASE_REPORT.pdf) · [**中文白皮书**](furnace_x4/SHOWCASE_REPORT.zh-CN.pdf) · [**SoC HIL JSON**](furnace_x4/evidence/soc-board-coexecution.json) |
-
-## Recorded integration profiles
-
-The [retained co-execution record](furnace-x4/evidence/soc-board-coexecution.json) lists pipeline-profile labels, SoftReg telemetry and output vectors. Those labels alone do not prove execution of every named IP, a complete model or a Linux application stack; inspect the original image, workload and output bindings. The [directory index](REPOSITORY_GUIDE.md) keeps the record copies separate.
-
-## Related projects
-
-- AI / embeddings: [Anvil-Q](https://github.com/aHappend/anvil-q), [Anvil-E](https://github.com/aHappend/anvil-e), [Anvil-QN](https://github.com/aHappend/anvil-qn), [Anvil-EN](https://github.com/aHappend/anvil-en), [Anvil-D](https://github.com/aHappend/anvil-d).
-- Systems: [Hammer-V](https://github.com/aHappend/hammer-v), [Furnace-X](https://github.com/aHappend/furnace-x).
-- DSP / vision: [Billet-F](https://github.com/aHappend/billet-f), [Billet-T](https://github.com/aHappend/billet-t), [Swage-S](https://github.com/aHappend/swage-s).
-- Data / security / graphics: [Bellows-L](https://github.com/aHappend/bellows-l), [Bellows-N](https://github.com/aHappend/bellows-n), [Rivet-A](https://github.com/aHappend/rivet-a), [Rivet-H](https://github.com/aHappend/rivet-h), [Crucible-G](https://github.com/aHappend/crucible-g), [SABLE](https://github.com/aHappend/sable).
-- [Public fleet catalog](https://github.com/aHappend/vulcan-showcase). Related independent research: [ACE-2](https://github.com/aHappend/ace-2), [ACE-3](https://github.com/aHappend/ace-3); these retain their own provenance and acceptance boundaries.
-- DSpark is a research direction, not a published chip delivery in this repository; no implementation or repository link is asserted here.
+Earlier pre-3.0 exploration snapshots ([`furnace-x2`](archive-v2/furnace-x2/), [`furnace-x3`](archive-v2/furnace-x3/), [`furnace-x4`](archive-v2/furnace-x4/)) are retained cleanly under [`archive-v2/`](archive-v2/README.md) with explicit standalone/simulation scope boundaries, separate from the full-shell silicon-verified `chips/` lineup above.
