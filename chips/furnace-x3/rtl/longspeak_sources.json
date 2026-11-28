@@ -1,0 +1,26 @@
+{
+  "schema": "vulcan-longspeak-sources/v1",
+  "sources": [
+    "rtl/furnace_crc_linear.sv",
+    "rtl/furnace_crc_beat_pipeline.sv",
+    "rtl/furnace_crc_packet_accumulator.sv",
+    "rtl/furnace_crc_tail_pipeline.sv",
+    "rtl/furnace_crc_output_stage.sv",
+    "rtl/furnace_x1_top.sv",
+    "rtl/furnace_header_parser.sv",
+    "rtl/furnace_rss_toeplitz.sv",
+    "rtl/furnace_classifier64.sv",
+    "rtl/furnace_x2_top.sv",
+    "rtl/furnace_descriptor_rings.sv",
+    "rtl/furnace_drr_scheduler.sv",
+    "rtl/furnace_token_bucket8.sv",
+    "rtl/furnace_dma_reader.sv",
+    "rtl/furnace_sg_dma.sv",
+    "rtl/furnace_x3_top.sv",
+    "rtl/furnace_ddr_mailbox.sv",
+    "rtl/furnace_pcie_chunk.sv",
+    "rtl/furnace_role_memory.sv",
+    "rtl/vulcan_role.sv",
+    "rtl/vulcan_role.sdc"
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "schema": "furnace-x3-matched-packet-baseline/v1",
+  "clock_hz": 100000000,
+  "case_order": ["one_byte", "nine_split", "udp_cross_beat", "sg_sum_mismatch"],
+  "case_inputs": {
+    "one_byte": {"kind": 0, "count": 1, "declared_count": 1, "seed": 165, "step": 73, "split": 0, "queue": 0, "cookie": 257},
+    "nine_split": {"kind": 0, "count": 9, "declared_count": 9, "seed": 49, "step": 1, "split": 4, "queue": 3, "cookie": 514},
+    "udp_cross_beat": {"kind": 1, "count": 65, "declared_count": 65, "seed": 19, "step": 73, "split": 3, "queue": 7, "cookie": 771},
+    "sg_sum_mismatch": {"kind": 1, "count": 65, "declared_count": 64, "seed": 19, "step": 73, "split": 3, "queue": 2, "cookie": 1028}
+  },
+  "queue_config": {"ring_depth": 64, "quantum_bytes": 256, "burst_bytes": 256, "rate_q16_16": 16777216},
+  "fixtures": {
+    "inputs": "exact case input objects in the admitted publication contract",
+    "expected_fields": "all 31 published bytes and complete echoed payload on successful descriptors",
+    "failure": "validate SG before payload access; absent payload and zero completion byte count",
+    "protocol": "one enabled queue named in the input, depth 64, quantum and burst 256 bytes, rate 0x01000000 Q16.16 per clock; default RSS and no rules",
+    "memory": "32-byte little-endian descriptors, 16-byte little-endian SG entries, disjoint unaligned segment storage"
+  },
+  "descriptor_counts": [1, 64],
+  "batch": "64 consecutive descriptors of the same case in each batch, on its named queue; fixed-input throughput, not a 64-way latency claim",
+  "warmup": 8,
+  "repetitions": 31,
+  "timing": {
+    "staging": "pack/copy host prepared descriptors, SG entries and segment bytes into working storage; for GPU include host-to-device transfer",
+    "compute": "validate descriptor and SG, assemble payload, calculate both CRCs and parse/hash metadata, and produce completions; excludes staging and output transfer",
+    "output": "read/copy completion records and payload into the host result; for GPU include device-to-host transfer",
+    "end_to_end": "elapsed wall-clock from per-sample staging through host result readiness; excludes process startup, fixture I/O and offline comparisons",
+    "throughput_denominator": "same measured 64-descriptor batch wall time; credited bytes are 64 times the frozen successful completion byte count (zero for failure)",
+    "scope": "Software functional packet batch; no CPU emulation of FPGA clock cycles or PCIe bus time. Simulated FPGA batch counter includes SoftReg result polling/ACK, after staging; not an on-board throughput observation."
+  }
+}
